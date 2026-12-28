@@ -3,108 +3,174 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RB Story - Official Website</title>
+    <title>RB Story - AI Horror & Suspense Hub</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; scroll-behavior: smooth; }
         body {
-            background-color: #0b090a;
+            background-color: #070506;
             color: #ffffff;
             text-align: center;
-            padding-bottom: 90px;
-            background-image: radial-gradient(circle at top, #2a0800 0%, #0b090a 70%);
+            padding-bottom: 100px;
+            background-image: radial-gradient(circle at 50% 0%, #3d0c02 0%, #070506 60%);
         }
+        /* Header */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
-            border-bottom: 1px solid #222;
+            padding: 15px 25px;
+            background: rgba(15, 10, 10, 0.85);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 183, 3, 0.2);
         }
-        .logo { font-size: 20px; font-weight: bold; color: #ffb703; }
+        .logo { font-size: 22px; font-weight: 800; color: #ffb703; letter-spacing: 0.5px; }
         .social-links a {
             color: #fff;
             text-decoration: none;
             margin-left: 8px;
             font-size: 13px;
-            background: #222;
-            padding: 7px 13px;
+            background: rgba(255,255,255,0.08);
+            padding: 7px 14px;
             border-radius: 20px;
-            border: 1px solid #333;
-            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.15);
+            font-weight: 600;
+            transition: 0.3s;
         }
-        .hero { padding: 50px 20px 30px; }
-        .tagline { font-size: 13px; color: #aaa; letter-spacing: 1px; margin-bottom: 15px; }
-        h1 {
-            font-size: 40px;
-            line-height: 1.2;
+        .social-links a:hover { background: #ffb703; color: #000; }
+
+        /* Hero Section */
+        .hero { padding: 60px 20px 40px; max-width: 800px; margin: 0 auto; }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 183, 3, 0.15);
             color: #ffb703;
-            text-shadow: 0 0 20px rgba(255, 77, 0, 0.7);
-            margin-bottom: 15px;
+            border: 1px solid rgba(255, 183, 3, 0.4);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffb703, #fb8500, #ff4d00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 77, 0, 0.3);
+            margin-bottom: 18px;
         }
         .subtitle {
             font-size: 16px;
-            color: #cccccc;
-            max-width: 500px;
+            color: #bbbbbb;
+            max-width: 550px;
             margin: 0 auto 30px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
+        .btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
         .btn-red {
-            background: #d00000;
+            background: linear-gradient(45deg, #d00000, #9d0208);
             color: white;
-            padding: 14px 24px;
-            border-radius: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
             text-decoration: none;
             font-weight: bold;
             font-size: 15px;
-            box-shadow: 0 4px 15px rgba(208, 0, 0, 0.4);
+            box-shadow: 0 5px 20px rgba(208, 0, 0, 0.5);
+            transition: 0.3s;
         }
-        .btn-insta {
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-            color: white;
-            padding: 14px 24px;
-            border-radius: 10px;
+        .btn-gold {
+            background: linear-gradient(45deg, #ffb703, #fb8500);
+            color: #000;
+            padding: 14px 28px;
+            border-radius: 12px;
             text-decoration: none;
             font-weight: bold;
             font-size: 15px;
-            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.4);
+            box-shadow: 0 5px 20px rgba(255, 183, 3, 0.4);
+            transition: 0.3s;
         }
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
+
+        /* Section Containers */
+        .section { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+        .section-title { font-size: 26px; color: #ffb703; margin-bottom: 10px; }
+        .section-desc { color: #999; font-size: 14px; margin-bottom: 30px; }
+
+        /* Video Box */
+        .video-card {
+            background: #120e10;
+            border: 1px solid #2a1f22;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%; border: none;
+        }
+
+        /* Prompts Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; text-align: left; }
+        .card {
+            background: linear-gradient(145deg, #141012, #0d0a0b);
+            border: 1px solid #261d20;
+            border-radius: 16px;
             padding: 20px;
-            border-top: 1px solid #222;
-            border-bottom: 1px solid #222;
-            background: rgba(255,255,255,0.02);
+            transition: 0.3s;
         }
-        .stat-box h2 { color: #ffb703; font-size: 26px; }
-        .stat-box p { font-size: 12px; color: #aaa; margin-top: 4px; }
+        .card:hover { border-color: #ffb703; transform: translateY(-3px); }
+        .card h3 { color: #ffb703; font-size: 18px; margin-bottom: 10px; }
+        .prompt-text {
+            background: #070506;
+            border: 1px solid #222;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #ccc;
+            margin-bottom: 15px;
+            font-family: monospace;
+            line-height: 1.4;
+        }
+        .copy-btn {
+            width: 100%;
+            background: #221c1e;
+            color: #ffb703;
+            border: 1px solid #ffb703;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .copy-btn:hover { background: #ffb703; color: #000; }
+
+        /* Floating Bottom Nav */
         .bottom-nav {
             position: fixed;
-            bottom: 15px;
+            bottom: 18px;
             left: 50%;
             transform: translateX(-50%);
-            background: #1f1c18;
-            border: 1px solid #333;
-            padding: 12px 22px;
+            background: rgba(25, 20, 22, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 183, 3, 0.3);
+            padding: 12px 24px;
             border-radius: 30px;
             display: flex;
-            gap: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            gap: 22px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            z-index: 100;
         }
-        .bottom-nav a {
-            color: #ffb703;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-        }
+        .bottom-nav a { color: #ffb703; text-decoration: none; font-size: 13px; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -117,37 +183,58 @@
         </div>
     </header>
 
-    <section class="hero">
-        <p class="tagline">रहस्य और रोमांच की दुनिया में स्वागत है</p>
+    <section class="hero" id="home">
+        <div class="badge">✨ RB STORY OFFICIAL CREATOR HUB</div>
         <h1>अब डर और सस्पेंस आप बनाइए</h1>
-        <p class="subtitle">यहाँ आपको मिलेंगी सबसे बेहतरीन कहानियां, फ्री AI प्रॉम्प्ट्स और वीडियो बनाने के सीक्रेट टूल्स।</p>
+        <p class="subtitle">यहाँ आपको मिलेंगी सबसे खतरनाक रहस्यमयी कहानियां, 2D एनीमेशन बनाने के सीक्रेट AI प्रॉम्प्ट्स और वायरल टूल्स बिल्कुल फ्री।</p>
         
         <div class="btn-group">
-            <a href="https://youtube.com" target="_blank" class="btn-red">▶️ YouTube चैनल देखें</a>
-            <a href="https://instagram.com" target="_blank" class="btn-insta">📸 Instagram पर जुड़ें</a>
+            <a href="#videos" class="btn-red">🎬 लेटेस्ट कहानियां देखें</a>
+            <a href="#prompts" class="btn-gold">🎁 फ्री AI प्रॉम्प्ट्स लें</a>
         </div>
     </section>
 
-    <section class="stats">
-        <div class="stat-box">
-            <h2>100K+</h2>
-            <p>यूट्यूब व्यूज</p>
+    <section class="section" id="videos">
+        <h2 class="section-title">🎥 पॉपुलर कहानियां (RB Story)</h2>
+        <p class="section-desc">हमारे चैनल की सबसे रोमांचक कहानियों का आनंद लें</p>
+        <div class="video-card">
+            <p style="margin-bottom: 15px; color: #ffb703; font-weight: bold;">🔥 सभी नए वीडियो देखने के लिए चैनल पर जाएं</p>
+            <a href="https://youtube.com" target="_blank" class="btn-red" style="display:inline-block;">▶️ @rbstory_08 YouTube खोलें</a>
         </div>
-        <div class="stat-box">
-            <h2>50+</h2>
-            <p>हॉरर कहानियां</p>
-        </div>
-        <div class="stat-box">
-            <h2>FREE</h2>
-            <p>AI टूल्स पैक</p>
+    </section>
+
+    <section class="section" id="prompts">
+        <h2 class="section-title">⚡ वायरल AI प्रॉम्प्ट्स (1-Click Copy)</h2>
+        <p class="section-desc">इन प्रॉम्प्ट्स को कॉपी करके Ideogram या Kling AI में पेस्ट करें</p>
+        <div class="grid">
+            <div class="card">
+                <h3>👻 हॉरर गाँव सीन (Image)</h3>
+                <div class="prompt-text" id="p1">2D dark horror illustration style, an old mysterious Indian village at midnight, eerie fog, glowing lantern, cinematic suspense lighting, 8k</div>
+                <button class="copy-btn" onclick="copyText('p1', this)">📋 प्रॉम्प्ट कॉपी करें</button>
+            </div>
+            <div class="card">
+                <h3>🎬 डरावना एनीमेशन (Video)</h3>
+                <div class="prompt-text" id="p2">Slow cinematic camera zoom in, dark mist moving across the ground, flickering candle light, spooky horror atmosphere, smooth 2D animation</div>
+                <button class="copy-btn" onclick="copyText('p2', this)">📋 प्रॉम्प्ट कॉपी करें</button>
+            </div>
         </div>
     </section>
 
     <nav class="bottom-nav">
-        <a href="#">🏠 Home</a>
-        <a href="https://youtube.com" target="_blank">▶️ YouTube</a>
-        <a href="https://instagram.com" target="_blank">📸 Instagram</a>
+        <a href="#home">🏠 Home</a>
+        <a href="#videos">🎬 Videos</a>
+        <a href="#prompts">🎁 Prompts</a>
+        <a href="https://instagram.com" target="_blank">📸 Insta</a>
     </nav>
+
+    <script>
+        function copyText(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            btn.innerText = "✅ कॉपी हो गया!";
+            setTimeout(() => { btn.innerText = "📋 प्रॉम्प्ट कॉपी करें"; }, 2000);
+        }
+    </script>
 
 </body>
 </html>
